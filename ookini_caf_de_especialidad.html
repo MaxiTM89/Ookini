@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ookini — Café de Especialidad</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Cormorant Garamond for refined editorial contrast -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mint: {
+              50: '#F2F9F6',
+              100: '#E2F2EC',
+              200: '#C5E5D9',
+              300: '#9FD4C1',
+              400: '#74BEA5',
+              500: '#4EA489',
+              600: '#3B846E',
+              700: '#306958',
+              800: '#295448',
+              900: '#22443B',
+            },
+            cream: {
+              50: '#FCFCFA',
+              100: '#F7F6F1',
+              200: '#ECEAE1',
+            },
+            charcoal: {
+              900: '#1A2421',
+              800: '#24312D',
+              700: '#3A4A45',
+              500: '#647570',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FCFCFA;
+      color: #1A2421;
+    }
+    /* Subtle animated underline for nav links */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1.5px;
+      background-color: #4EA489;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    /* Smooth custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F2F9F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #9FD4C1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #74BEA5;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-mint-200 selection:text-charcoal-900">
+
+  <!-- Barra de navegación superior -->
+  <header class="sticky top-0 z-40 w-full bg-cream-50/90 backdrop-blur-md border-b border-mint-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Logotipo -->
+      <a href="#inicio" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-full bg-mint-100 border border-mint-200 flex items-center justify-center text-mint-700 group-hover:bg-mint-200 transition-colors">
+          <!-- Icono minimalista SVG de gota / taza -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c-2.5 3.5-6 6.8-6 10.5a6 6 0 0 0 12 0C18 9.8 14.5 6.5 12 3z"/>
+            <path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <span class="block font-serif text-2xl font-semibold tracking-wide text-charcoal-900">Ookini</span>
+          <span class="block text-[10px] uppercase tracking-[0.2em] text-mint-700 font-medium">Café de especialidad</span>
+        </div>
+      </a>
+
+      <!-- Enlaces de navegación (escritorio) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal-700">
+        <a href="#metodos" class="nav-link hover:text-charcoal-900 transition-colors">Métodos</a>
+        <a href="#walkin" class="nav-link hover:text-charcoal-900 transition-colors">Walk-in</a>
+        <a href="#cata" class="nav-link hover:text-charcoal-900 transition-colors">Cata semanal</a>
+        <a href="#visitanos" class="nav-link hover:text-charcoal-900 transition-colors">Horarios</a>
+      </nav>
+
+      <!-- CTA Principal -->
+      <div class="flex items-center gap-3">
+        <a href="#reservar" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-mint-600 text-white text-sm font-medium shadow-sm hover:bg-mint-700 active:scale-[0.98] transition-all">
+          Reservar
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Portada -->
+    <section id="inicio" class="relative overflow-hidden bg-gradient-to-b from-mint-50 via-cream-50 to-cream-50 pt-14 pb-20 sm:pt-24 sm:pb-28">
+      <!-- Decoración orgánica suave -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-mint-100/70 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-mint-100/50 blur-3xl"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-mint-200 text-mint-800 text-xs font-medium mb-6 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-mint-500 animate-pulse"></span>
+            Solo 50 tazas especiales por día · Reserva anticipada
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-medium text-charcoal-900 leading-[1.05] tracking-tight">
+            El tiempo justo para cada <span class="italic text-mint-700">extracción</span>.
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-charcoal-700 leading-relaxed max-w-xl">
+            En <strong>Ookini</strong> honramos el ritmo del café. Ofrecemos filtrados lentos y complejos con reserva previa, además de nuestra prensa francesa abierta a todo quien pase por la barra.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+            <a href="#reservar" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-mint-600 text-white font-medium text-sm sm:text-base shadow-md shadow-mint-600/15 hover:bg-mint-700 transition-all">
+              Reservar mi taza
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#metodos" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white border border-mint-200 text-charcoal-800 font-medium text-sm sm:text-base hover:bg-mint-50 transition-all">
+              Explorar métodos
+            </a>
+          </div>
+        </div>
+
+        <!-- Panel rápido de disponibilidad en vivo -->
+        <div class="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl">
+          <div class="bg-white/90 backdrop-blur rounded-2xl p-4 sm:p-5 border border-mint-100 shadow-sm">
+            <p class="text-xs uppercase tracking-wider text-charcoal-500 font-medium">Cupos filtrados hoy</p>
+            <div class="mt-1.5 flex items-baseline gap-1.5">
+              <span id="hero-remaining-cups" class="text-2xl sm:text-3xl font-semibold text-mint-700">50</span>
+              <span class="text-sm text-charcoal-500">/ 50 tazas</span>
+            </div>
+            <div class="mt-2.5 w-full h-1.5 bg-mint-100 rounded-full overflow-hidden">
+              <div id="hero-cups-bar" class="h-full bg-mint-500 rounded-full transition-all duration-500" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white/90 backdrop-blur rounded-2xl p-4 sm:p-5 border border-mint-100 shadow-sm">
+            <p class="text-xs uppercase tracking-wider text-charcoal-500 font-medium">Límite por persona</p>
+            <div class="mt-1.5 flex items-baseline gap-1.5">
+              <span class="text-2xl sm:text-3xl font-semibold text-charcoal-900">2</span>
+              <span class="text-sm text-charcoal-500">tazas / día</span>
+            </div>
+            <p class="mt-2 text-xs text-charcoal-500">En métodos con reserva.</p>
+          </div>
+
+          <div class="bg-white/90 backdrop-blur rounded-2xl p-4 sm:p-5 border border-mint-100 shadow-sm">
+            <p class="text-xs uppercase tracking-wider text-charcoal-500 font-medium">Cata semanal</p>
+            <div class="mt-1.5 flex items-baseline gap-1.5">
+              <span id="hero-remaining-cata" class="text-2xl sm:text-3xl font-semibold text-mint-700">8</span>
+              <span class="text-sm text-charcoal-500">/ 8 cupos</span>
+            </div>
+            <p class="mt-2 text-xs text-charcoal-500">Sábados · 18:00 hs ($25)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 1: Preparaciones especiales con reserva -->
+    <section id="metodos" class="py-16 sm:py-24 bg-cream-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-mint-700 font-semibold">Con reserva previa</span>
+            <h2 class="mt-2 font-serif text-4xl sm:text-5xl font-medium text-charcoal-900">Preparaciones especiales</h2>
+            <p class="mt-3 text-charcoal-700 max-w-2xl">
+              Métodos de filtrado lento o complejo que exigen dedicación absoluta. Preparamos un máximo de <strong>50 tazas diarias</strong> entre los tres métodos y hasta <strong>2 tazas por persona por día</strong>.
+            </p>
+          </div>
+          <a href="#reservar" class="shrink-0 inline-flex items-center gap-1.5 text-sm font-medium text-mint-700 hover:text-mint-800 transition-colors">
+            Ir a reservar
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- V60 -->
+          <article class="bg-white rounded-3xl p-7 border border-mint-100 shadow-sm hover:shadow-md hover:border-mint-200 transition-all flex flex-col">
+            <div class="flex items-start justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-mint-50 border border-mint-100 flex items-center justify-center text-mint-700">
+                <!-- SVG V60 -->
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 5h16l-6 10h-4L4 5z"/>
+                  <path d="M7 18h10"/>
+                  <path d="M12 15v3"/>
+                </svg>
+              </div>
+              <span class="text-2xl font-serif font-semibold text-charcoal-900">$5</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-charcoal-900">V60</h3>
+            <p class="mt-2 text-sm text-charcoal-700 leading-relaxed flex-1">
+              Vertido manual en cono estriado que resalta la claridad aromática, la acidez brillante y las notas florales o frutales del grano.
+            </p>
+            <div class="mt-6 pt-5 border-t border-mint-100 flex items-center justify-between text-xs text-charcoal-500">
+              <span>Extracción: ~3 min</span>
+              <button type="button" onclick="preselectMethod('V60')" class="font-medium text-mint-700 hover:text-mint-900 transition-colors">
+                Reservar V60 →
+              </button>
+            </div>
+          </article>
+
+          <!-- Kyoto Drip -->
+          <article class="bg-white rounded-3xl p-7 border border-mint-100 shadow-sm hover:shadow-md hover:border-mint-200 transition-all flex flex-col">
+            <div class="flex items-start justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-mint-50 border border-mint-100 flex items-center justify-center text-mint-700">
+                <!-- SVG Kyoto Drip -->
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 3h8"/>
+                  <path d="M9 3v4a3 3 0 0 0 6 0V3"/>
+                  <path d="M12 10v2"/>
+                  <path d="M8 14h8v5a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-5z"/>
+                </svg>
+              </div>
+              <span class="text-2xl font-serif font-semibold text-charcoal-900">$7</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-charcoal-900">Kyoto Drip</h3>
+            <p class="mt-2 text-sm text-charcoal-700 leading-relaxed flex-1">
+              Extracción en frío gota a gota durante horas en torre de vidrio. Cuerpo sedoso, dulzor natural y baja acidez con final prolongado.
+            </p>
+            <div class="mt-6 pt-5 border-t border-mint-100 flex items-center justify-between text-xs text-charcoal-500">
+              <span>Frío · Lento</span>
+              <button type="button" onclick="preselectMethod('Kyoto Drip')" class="font-medium text-mint-700 hover:text-mint-900 transition-colors">
+                Reservar Kyoto →
+              </button>
+            </div>
+          </article>
+
+          <!-- Siphon -->
+          <article class="bg-white rounded-3xl p-7 border border-mint-100 shadow-sm hover:shadow-md hover:border-mint-200 transition-all flex flex-col">
+            <div class="flex items-start justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-mint-50 border border-mint-100 flex items-center justify-center text-mint-700">
+                <!-- SVG Siphon -->
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="7" r="4"/>
+                  <path d="M12 11v4"/>
+                  <circle cx="12" cy="18" r="3"/>
+                  <path d="M7 21h10"/>
+                </svg>
+              </div>
+              <span class="text-2xl font-serif font-semibold text-charcoal-900">$8</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-charcoal-900">Siphon</h3>
+            <p class="mt-2 text-sm text-charcoal-700 leading-relaxed flex-1">
+              Preparación al vacío de doble cámara en vivo. Combina la limpieza de un filtro con la intensidad aromática de la inmersión completa.
+            </p>
+            <div class="mt-6 pt-5 border-t border-mint-100 flex items-center justify-between text-xs text-charcoal-500">
+              <span>Extracción: ~5 min</span>
+              <button type="button" onclick="preselectMethod('Siphon')" class="font-medium text-mint-700 hover:text-mint-900 transition-colors">
+                Reservar Siphon →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 2: Prensa francesa walk-in -->
+    <section id="walkin" class="py-14 sm:py-20 bg-mint-50/70 border-y border-mint-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl p-8 sm:p-12 border border-mint-200/70 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mint-100 text-mint-800 text-xs font-semibold uppercase tracking-wider">
+              Walk-in · Sin reserva
+            </span>
+            <h2 class="mt-4 font-serif text-3xl sm:text-4xl font-medium text-charcoal-900">Prensa francesa</h2>
+            <p class="mt-3 text-charcoal-700 leading-relaxed">
+              ¿Pasás sin planearlo? Nuestra prensa francesa está disponible siempre hasta que cerramos, <strong>sin necesidad de reservar</strong> y <strong>sin límite de tazas por persona</strong>. Una taza reconfortante, con cuerpo pleno y aceites naturales del café.
+            </p>
+          </div>
+
+          <div class="shrink-0 w-full lg:w-auto flex flex-row lg:flex-col items-center lg:items-end justify-between bg-mint-50 rounded-2xl p-5 sm:p-6 border border-mint-100">
+            <div class="text-left lg:text-right">
+              <span class="block text-xs uppercase tracking-wider text-charcoal-500 font-medium">Por taza</span>
+              <span class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal-900">$3</span>
+            </div>
+            <span class="mt-0 lg:mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-mint-800 bg-white px-3 py-1.5 rounded-full border border-mint-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-mint-500"></span>
+              Disponible ahora en barra
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 3: Cata semanal -->
+    <section id="cata" class="py-16 sm:py-24 bg-cream-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-charcoal-900 text-cream-50 p-8 sm:p-12 lg:p-14 relative overflow-hidden">
+          <!-- Glow sutil menta -->
+          <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-mint-500/20 blur-3xl"></div>
+
+          <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8">
+              <span class="text-xs uppercase tracking-[0.2em] text-mint-300 font-semibold">Experiencia guiada · 1 vez por semana</span>
+              <h2 class="mt-3 font-serif text-4xl sm:text-5xl font-medium text-white">Cata semanal de orígenes</h2>
+              <p class="mt-4 text-cream-200/90 leading-relaxed max-w-2xl">
+                Un encuentro íntimo para explorar distintas cosechas, procesos y perfiles de tueste. Incluye varias degustaciones guiadas para entrenar el paladar en calma.
+              </p>
+
+              <div class="mt-6 flex flex-wrap gap-3 text-sm">
+                <span class="px-4 py-2 rounded-full bg-white/10 border border-white/15 text-cream-50">
+                  Sábados · 18:00 hs
+                </span>
+                <span class="px-4 py-2 rounded-full bg-white/10 border border-white/15 text-cream-50">
+                  Máximo 8 cupos por cata
+                </span>
+                <span class="px-4 py-2 rounded-full bg-mint-500/20 border border-mint-400/30 text-mint-200">
+                  $25 por persona
+                </span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 flex flex-col items-start lg:items-end">
+              <div class="w-full bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
+                <p class="text-xs uppercase tracking-wider text-mint-200 font-medium">Cupos disponibles</p>
+                <div class="mt-2 flex items-baseline gap-2">
+                  <span id="cata-remaining-card" class="text-4xl font-semibold text-white">8</span>
+                  <span class="text-sm text-cream-200/70">de 8 cupos</span>
+                </div>
+                <button type="button" onclick="openCataTab()" class="mt-5 w-full py-3 px-5 rounded-full bg-mint-400 text-charcoal-900 font-semibold text-sm hover:bg-mint-300 transition-colors">
+                  Reservar lugar en la cata
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 4: Sistema interactivo de reservas -->
+    <section id="reservar" class="py-16 sm:py-24 bg-mint-50/50 border-t border-mint-100">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs uppercase tracking-[0.2em] text-mint-700 font-semibold">Tu lugar en la barra</span>
+          <h2 class="mt-2 font-serif text-4xl sm:text-5xl font-medium text-charcoal-900">Hacé tu reserva</h2>
+          <p class="mt-3 text-charcoal-700">
+            Elegí entre nuestras preparaciones especiales (hasta 2 tazas por persona por día) o anotate en la cata semanal.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-mint-200/80 shadow-lg shadow-mint-900/5 overflow-hidden">
+          <!-- Pestañas -->
+          <div class="grid grid-cols-2 border-b border-mint-100 bg-mint-50/60">
+            <button id="tab-special" type="button" onclick="switchTab('special')" class="py-4 px-4 text-sm sm:text-base font-semibold text-mint-800 bg-white border-b-2 border-mint-600 transition-all">
+              Preparaciones especiales
+            </button>
+            <button id="tab-cata" type="button" onclick="switchTab('cata')" class="py-4 px-4 text-sm sm:text-base font-medium text-charcoal-500 hover:text-charcoal-800 border-b-2 border-transparent transition-all">
+              Cata semanal ($25)
+            </button>
+          </div>
+
+          <div class="p-6 sm:p-10">
+            <!-- Selector de fecha (común o específico) -->
+            <form id="booking-form" class="space-y-6" novalidate>
+              <!-- Bloque: Preparaciones Especiales -->
+              <div id="panel-special" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="booking-date" class="block text-sm font-medium text-charcoal-800 mb-1.5">Fecha de visita</label>
+                    <input id="booking-date" type="date" class="w-full px-4 py-3 rounded-xl border border-mint-200 bg-cream-50 text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-mint-500 focus:border-mint-500" />
+                  </div>
+                  <div class="flex flex-col justify-end">
+                    <div class="px-4 py-3 rounded-xl bg-mint-50 border border-mint-100 flex items-center justify-between">
+                      <span class="text-sm text-charcoal-700">Disponibles ese día:</span>
+                      <span id="form-remaining-cups" class="text-base font-semibold text-mint-800">50 / 50 tazas</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Selección de método -->
+                <div>
+                  <label class="block text-sm font-medium text-charcoal-800 mb-2">Elegí tu método</label>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="method" value="V60" data-price="5" class="peer sr-only" checked />
+                      <div class="p-4 rounded-2xl border border-mint-200 bg-cream-50 peer-checked:bg-mint-100/70 peer-checked:border-mint-600 peer-checked:ring-1 peer-checked:ring-mint-600 transition-all">
+                        <div class="flex justify-between items-center">
+                          <span class="font-semibold text-charcoal-900">V60</span>
+                          <span class="font-serif text-lg font-semibold text-mint-800">$5</span>
+                        </div>
+                        <p class="text-xs text-charcoal-500 mt-1">Floral y limpio</p>
+                      </div>
+                    </label>
+
+                    <label class="cursor-pointer">
+                      <input type="radio" name="method" value="Kyoto Drip" data-price="7" class="peer sr-only" />
+                      <div class="p-4 rounded-2xl border border-mint-200 bg-cream-50 peer-checked:bg-mint-100/70 peer-checked:border-mint-600 peer-checked:ring-1 peer-checked:ring-mint-600 transition-all">
+                        <div class="flex justify-between items-center">
+                          <span class="font-semibold text-charcoal-900">Kyoto Drip</span>
+                          <span class="font-serif text-lg font-semibold text-mint-800">$7</span>
+                        </div>
+                        <p class="text-xs text-charcoal-500 mt-1">Frío gota a gota</p>
+                      </div>
+                    </label>
+
+                    <label class="cursor-pointer">
+                      <input type="radio" name="method" value="Siphon" data-price="8" class="peer sr-only" />
+                      <div class="p-4 rounded-2xl border border-mint-200 bg-cream-50 peer-checked:bg-mint-100/70 peer-checked:border-mint-600 peer-checked:ring-1 peer-checked:ring-mint-600 transition-all">
+                        <div class="flex justify-between items-center">
+                          <span class="font-semibold text-charcoal-900">Siphon</span>
+                          <span class="font-serif text-lg font-semibold text-mint-800">$8</span>
+                        </div>
+                        <p class="text-xs text-charcoal-500 mt-1">Intenso al vacío</p>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Cantidad de tazas (máx 2) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                  <div>
+                    <label for="cups-qty" class="block text-sm font-medium text-charcoal-800 mb-1.5">Cantidad de tazas (máx. 2 por persona/día)</label>
+                    <select id="cups-qty" class="w-full px-4 py-3 rounded-xl border border-mint-200 bg-cream-50 text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-mint-500">
+                      <option value="1">1 taza</option>
+                      <option value="2">2 tazas</option>
+                    </select>
+                  </div>
+                  <div class="px-4 py-3 rounded-xl bg-cream-100 border border-cream-200 flex items-center justify-between sm:mt-6">
+                    <span class="text-sm text-charcoal-700">Total estimado:</span>
+                    <span id="special-total" class="text-xl font-serif font-semibold text-charcoal-900">$5</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bloque: Cata Semanal -->
+              <div id="panel-cata" class="hidden space-y-6">
+                <div class="p-4 rounded-2xl bg-mint-50 border border-mint-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <p class="font-semibold text-charcoal-900">Próxima Cata Semanal</p>
+                    <p class="text-sm text-charcoal-700">Sábado · 18:00 hs · Incluye varias degustaciones</p>
+                  </div>
+                  <span id="form-remaining-cata" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white border border-mint-200 text-sm font-semibold text-mint-800">
+                    8 / 8 cupos
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                  <div>
+                    <label for="cata-qty" class="block text-sm font-medium text-charcoal-800 mb-1.5">Lugares a reservar ($25 c/u)</label>
+                    <select id="cata-qty" class="w-full px-4 py-3 rounded-xl border border-mint-200 bg-cream-50 text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-mint-500">
+                      <option value="1">1 persona</option>
+                      <option value="2">2 personas</option>
+                      <option value="3">3 personas</option>
+                      <option value="4">4 personas</option>
+                    </select>
+                  </div>
+                  <div class="px-4 py-3 rounded-xl bg-cream-100 border border-cream-200 flex items-center justify-between sm:mt-6">
+                    <span class="text-sm text-charcoal-700">Total estimado:</span>
+                    <span id="cata-total" class="text-xl font-serif font-semibold text-charcoal-900">$25</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Datos del cliente -->
+              <div class="pt-4 border-t border-mint-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="guest-name" class="block text-sm font-medium text-charcoal-800 mb-1.5">Tu nombre completo</label>
+                  <input id="guest-name" type="text" placeholder="Ej. Sofía Morales" required class="w-full px-4 py-3 rounded-xl border border-mint-200 bg-cream-50 text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-mint-500" />
+                </div>
+                <div>
+                  <label for="guest-email" class="block text-sm font-medium text-charcoal-800 mb-1.5">Correo electrónico</label>
+                  <input id="guest-email" type="email" placeholder="sofia@ejemplo.com" required class="w-full px-4 py-3 rounded-xl border border-mint-200 bg-cream-50 text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-mint-500" />
+                  <p class="mt-1 text-xs text-charcoal-500">Lo usamos para verificar el límite de 2 tazas por persona por día.</p>
+                </div>
+              </div>
+
+              <!-- Mensaje de error / éxito en línea -->
+              <div id="form-feedback" class="hidden rounded-2xl p-4 text-sm"></div>
+
+              <!-- Botón enviar -->
+              <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-mint-600 text-white font-semibold text-sm sm:text-base shadow-md shadow-mint-600/15 hover:bg-mint-700 active:scale-[0.99] transition-all">
+                Confirmar reserva
+              </button>
+            </form>
+
+            <!-- Listado de reservas guardadas en el navegador -->
+            <div id="my-bookings-wrapper" class="hidden mt-10 pt-8 border-t border-mint-100">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-2xl font-semibold text-charcoal-900">Tus reservas registradas</h3>
+                <button type="button" onclick="clearAllBookings()" class="text-xs text-charcoal-500 hover:text-red-600 transition-colors">
+                  Reiniciar demo
+                </button>
+              </div>
+              <div id="my-bookings-list" class="space-y-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 5: Horarios y ubicación de referencia -->
+    <section id="visitanos" class="py-16 sm:py-20 bg-cream-50 border-t border-mint-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <span class="font-serif text-3xl font-semibold text-charcoal-900">Ookini</span>
+            <p class="mt-2 text-sm text-charcoal-600 leading-relaxed max-w-xs">
+              Café de especialidad enfocado en extracciones lentas, hospitalidad serena y el valor de una taza preparada sin apuros.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.2em] text-mint-700 font-semibold mb-3">Horarios</h4>
+            <ul class="space-y-2 text-sm text-charcoal-700">
+              <li class="flex justify-between max-w-xs"><span>Martes a Viernes</span><span class="font-medium">09:00 – 19:00</span></li>
+              <li class="flex justify-between max-w-xs"><span>Sábados y Domingos</span><span class="font-medium">10:00 – 20:00</span></li>
+              <li class="flex justify-between max-w-xs text-charcoal-500"><span>Lunes</span><span>Cerrado</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.2em] text-mint-700 font-semibold mb-3">Ubicación</h4>
+            <p class="text-sm text-charcoal-700 leading-relaxed">
+              Calle del Tostador 420 (dirección editable)<br />
+              Prensa francesa disponible walk-in hasta el cierre.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 bg-cream-100 border-t border-mint-100 text-center text-xs text-charcoal-500">
+    <div class="max-w-6xl mx-auto px-4">
+      © <span id="year"></span> Ookini · Café de especialidad. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <!-- Modal / Toast simple de confirmación -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-charcoal-900 text-cream-50 px-5 py-3.5 rounded-2xl shadow-xl border border-mint-500/30 text-sm flex items-center gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-mint-400 shrink-0"></span>
+    <span id="toast-text">Reserva confirmada.</span>
+  </div>
+
+  <script>
+    // Constantes de negocio de Ookini
+    const MAX_DAILY_CUPS = 50;
+    const MAX_CUPS_PER_PERSON = 2;
+    const MAX_CATA_SEATS = 8;
+    const CATA_PRICE = 25;
+    const STORAGE_KEY = 'ookini_bookings_v1';
+
+    let currentTab = 'special';
+
+    // Fecha de hoy en formato YYYY-MM-DD
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - offset).toISOString().split('T')[0];
+    }
+
+    // Lectura segura de localStorage
+    function getBookings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveBookings(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        console.error('No se pudo guardar en localStorage:', e);
+      }
+    }
+
+    // Cálculo de cupos usados
+    function getUsedCupsForDate(dateStr) {
+      return getBookings()
+        .filter(b => b.type === 'special' && b.date === dateStr)
+        .reduce((sum, b) => sum + b.qty, 0);
+    }
+
+    function getUsedCupsForPerson(dateStr, email) {
+      const normalized = email.trim().toLowerCase();
+      return getBookings()
+        .filter(b => b.type === 'special' && b.date === dateStr && b.email.toLowerCase() === normalized)
+        .reduce((sum, b) => sum + b.qty, 0);
+    }
+
+    function getUsedCataSeats() {
+      return getBookings()
+        .filter(b => b.type === 'cata')
+        .reduce((sum, b) => sum + b.qty, 0);
+    }
+
+    // Actualizar indicadores visuales de disponibilidad
+    function updateAvailabilityUI() {
+      const selectedDate = document.getElementById('booking-date').value || getTodayISO();
+      const usedToday = getUsedCupsForDate(getTodayISO());
+      const remToday = Math.max(0, MAX_DAILY_CUPS - usedToday);
+
+      const usedSelected = getUsedCupsForDate(selectedDate);
+      const remSelected = Math.max(0, MAX_DAILY_CUPS - usedSelected);
+
+      const usedCata = getUsedCataSeats();
+      const remCata = Math.max(0, MAX_CATA_SEATS - usedCata);
+
+      document.getElementById('hero-remaining-cups').textContent = remToday;
+      document.getElementById('hero-cups-bar').style.width = `${(remToday / MAX_DAILY_CUPS) * 100}%`;
+      document.getElementById('hero-remaining-cata').textContent = remCata;
+      document.getElementById('cata-remaining-card').textContent = remCata;
+
+      document.getElementById('form-remaining-cups').textContent = `${remSelected} / ${MAX_DAILY_CUPS} tazas`;
+      document.getElementById('form-remaining-cata').textContent = `${remCata} / ${MAX_CATA_SEATS} cupos`;
+
+      renderBookingsList();
+    }
+
+    // Actualizar precios estimados
+    function updateTotals() {
+      const selectedMethod = document.querySelector('input[name="method"]:checked');
+      const unitPrice = selectedMethod ? Number(selectedMethod.dataset.price) : 5;
+      const cupsQty = Number(document.getElementById('cups-qty').value);
+      document.getElementById('special-total').textContent = `$${unitPrice * cupsQty}`;
+
+      const cataQty = Number(document.getElementById('cata-qty').value);
+      document.getElementById('cata-total').textContent = `$${CATA_PRICE * cataQty}`;
+    }
+
+    // Cambiar pestaña
+    function switchTab(tab) {
+      currentTab = tab;
+      const tabSpecial = document.getElementById('tab-special');
+      const tabCata = document.getElementById('tab-cata');
+      const panelSpecial = document.getElementById('panel-special');
+      const panelCata = document.getElementById('panel-cata');
+
+      hideFeedback();
+
+      if (tab === 'special') {
+        panelSpecial.classList.remove('hidden');
+        panelCata.classList.add('hidden');
+        tabSpecial.className = 'py-4 px-4 text-sm sm:text-base font-semibold text-mint-800 bg-white border-b-2 border-mint-600 transition-all';
+        tabCata.className = 'py-4 px-4 text-sm sm:text-base font-medium text-charcoal-500 hover:text-charcoal-800 border-b-2 border-transparent transition-all';
+      } else {
+        panelSpecial.classList.add('hidden');
+        panelCata.classList.remove('hidden');
+        tabCata.className = 'py-4 px-4 text-sm sm:text-base font-semibold text-mint-800 bg-white border-b-2 border-mint-600 transition-all';
+        tabSpecial.className = 'py-4 px-4 text-sm sm:text-base font-medium text-charcoal-500 hover:text-charcoal-800 border-b-2 border-transparent transition-all';
+      }
+    }
+
+    function preselectMethod(methodName) {
+      switchTab('special');
+      const radio = document.querySelector(`input[name="method"][value="${methodName}"]`);
+      if (radio) radio.checked = true;
+      updateTotals();
+      document.getElementById('reservar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openCataTab() {
+      switchTab('cata');
+      document.getElementById('reservar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Mensajes de feedback en el formulario
+    function showFeedback(message, isError = false) {
+      const box = document.getElementById('form-feedback');
+      box.textContent = message;
+      box.className = isError
+        ? 'rounded-2xl p-4 text-sm bg-red-50 text-red-800 border border-red-200'
+        : 'rounded-2xl p-4 text-sm bg-mint-50 text-mint-900 border border-mint-200';
+      box.classList.remove('hidden');
+    }
+
+    function hideFeedback() {
+      document.getElementById('form-feedback').classList.add('hidden');
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = text;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    // Renderizar listado de reservas registradas
+    function renderBookingsList() {
+      const list = getBookings();
+      const wrapper = document.getElementById('my-bookings-wrapper');
+      const container = document.getElementById('my-bookings-list');
+
+      if (!list.length) {
+        wrapper.classList.add('hidden');
+        return;
+      }
+
+      wrapper.classList.remove('hidden');
+      container.innerHTML = '';
+
+      list.slice().reverse().forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-cream-50 border border-mint-100';
+
+        const title = item.type === 'special'
+          ? `${item.method} · ${item.qty} ${item.qty === 1 ? 'taza' : 'tazas'} (${item.date})`
+          : `Cata semanal · ${item.qty} ${item.qty === 1 ? 'lugar' : 'lugares'}`;
+
+        card.innerHTML = `
+          <div>
+            <p class="font-semibold text-charcoal-900 text-sm">${title}</p>
+            <p class="text-xs text-charcoal-500 mt-0.5">${item.name} · ${item.email} · Total: $${item.total}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="copyBooking('${item.id}')" class="px-3 py-1.5 rounded-full bg-white border border-mint-200 text-xs font-medium text-charcoal-700 hover:bg-mint-50 transition-colors">
+              Copiar resumen
+            </button>
+            <button type="button" onclick="cancelBooking('${item.id}')" class="px-3 py-1.5 rounded-full bg-white border border-red-200 text-xs font-medium text-red-700 hover:bg-red-50 transition-colors">
+              Cancelar
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function copyBooking(id) {
+      const item = getBookings().find(b => b.id === id);
+      if (!item) return;
+      const summary = item.type === 'special'
+        ? `Reserva Ookini | ${item.method} x${item.qty} | Fecha: ${item.date} | Nombre: ${item.name} | Total: $${item.total}`
+        : `Reserva Ookini | Cata Semanal x${item.qty} | Sábado 18:00 hs | Nombre: ${item.name} | Total: $${item.total}`;
+
+      const temp = document.createElement('textarea');
+      temp.value = summary;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Resumen copiado al portapapeles.');
+    }
+
+    function cancelBooking(id) {
+      const updated = getBookings().filter(b => b.id !== id);
+      saveBookings(updated);
+      updateAvailabilityUI();
+      showToast('Reserva cancelada y cupos liberados.');
+    }
+
+    function clearAllBookings() {
+      saveBookings([]);
+      updateAvailabilityUI();
+      showToast('Se reiniciaron las reservas de demostración.');
+    }
+
+    // Envío del formulario con validaciones de límites
+    document.getElementById('booking-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      hideFeedback();
+
+      const name = document.getElementById('guest-name').value.trim();
+      const email = document.getElementById('guest-email').value.trim();
+
+      if (!name || !email || !email.includes('@')) {
+        showFeedback('Por favor ingresá tu nombre completo y un correo electrónico válido.', true);
+        return;
+      }
+
+      const bookings = getBookings();
+
+      if (currentTab === 'special') {
+        const date = document.getElementById('booking-date').value || getTodayISO();
+        const methodEl = document.querySelector('input[name="method"]:checked');
+        const method = methodEl.value;
+        const unitPrice = Number(methodEl.dataset.price);
+        const qty = Number(document.getElementById('cups-qty').value);
+
+        const usedTotal = getUsedCupsForDate(date);
+        if (usedTotal + qty > MAX_DAILY_CUPS) {
+          showFeedback(`Lo sentimos, solo quedan ${Math.max(0, MAX_DAILY_CUPS - usedTotal)} tazas disponibles para el ${date}.`, true);
+          return;
+        }
+
+        const usedByPerson = getUsedCupsForPerson(date, email);
+        if (usedByPerson + qty > MAX_CUPS_PER_PERSON) {
+          showFeedback(`El máximo es de ${MAX_CUPS_PER_PERSON} tazas por persona por día. Con este correo ya tenés ${usedByPerson} ${usedByPerson === 1 ? 'taza reservada' : 'tazas reservadas'} el ${date}.`, true);
+          return;
+        }
+
+        const newBooking = {
+          id: 'ook_' + Date.now(),
+          type: 'special',
+          date,
+          method,
+          qty,
+          total: unitPrice * qty,
+          name,
+          email
+        };
+
+        bookings.push(newBooking);
+        saveBookings(bookings);
+        updateAvailabilityUI();
+        showFeedback(`¡Reserva confirmada! Te esperamos el ${date} con ${qty} ${qty === 1 ? 'taza' : 'tazas'} de ${method} ($${newBooking.total}).`, false);
+        showToast('¡Reserva de café confirmada!');
+      } else {
+        const qty = Number(document.getElementById('cata-qty').value);
+        const usedSeats = getUsedCataSeats();
+
+        if (usedSeats + qty > MAX_CATA_SEATS) {
+          showFeedback(`Lo sentimos, solo quedan ${Math.max(0, MAX_CATA_SEATS - usedSeats)} cupos disponibles para la cata semanal.`, true);
+          return;
+        }
+
+        const newBooking = {
+          id: 'ook_' + Date.now(),
+          type: 'cata',
+          qty,
+          total: CATA_PRICE * qty,
+          name,
+          email
+        };
+
+        bookings.push(newBooking);
+        saveBookings(bookings);
+        updateAvailabilityUI();
+        showFeedback(`¡Lugar asegurado en la Cata Semanal! Reservaste ${qty} ${qty === 1 ? 'cupo' : 'cupos'} ($${newBooking.total}).`, false);
+        showToast('¡Lugar reservado en la cata!');
+      }
+
+      document.getElementById('guest-name').value = '';
+      document.getElementById('guest-email').value = '';
+    });
+
+    // Listeners de cambios dinámicos
+    document.getElementById('booking-date').addEventListener('change', updateAvailabilityUI);
+    document.getElementById('cups-qty').addEventListener('change', updateTotals);
+    document.getElementById('cata-qty').addEventListener('change', updateTotals);
+    document.querySelectorAll('input[name="method"]').forEach(r => r.addEventListener('change', updateTotals));
+
+    // Inicialización al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const dateInput = document.getElementById('booking-date');
+      const today = getTodayISO();
+      dateInput.value = today;
+      dateInput.min = today;
+      updateTotals();
+      updateAvailabilityUI();
+    });
+  </script>
+</body>
+</html>
